@@ -1,0 +1,56 @@
+name: Release XPI
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Build XPI
+        run: python3 scripts/build_xpi.py
+
+      - name: Validate XPI
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('manifest.json', encoding='utf-8'))['version'])")
+          python3 scripts/validate_xpi.py "dist/zotero-ai-reply-${version}.xpi"
+
+      - name: Write release metadata
+        id: meta
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('manifest.json', encoding='utf-8'))['version'])")
+          short_sha="${GITHUB_SHA::7}"
+          tag="main-${short_sha}"
+          xpi="dist/zotero-ai-reply-${version}.xpi"
+          sha256sum "$xpi" > "$xpi.sha256"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "xpi=$xpi" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.meta.outputs.tag }}"
+          xpi="${{ steps.meta.outputs.xpi }}"
+          title="main build ${{ steps.meta.outputs.version }} (${GITHUB_SHA::7})"
+          notes=$'Automated prerelease build from main.\n\nCommit: '${GITHUB_SHA}$'\nXPI validated before upload.'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$xpi" "$xpi.sha256" --clobber
+          else
+            gh release create "$tag" "$xpi" "$xpi.sha256" --title "$title" --notes "$notes" --prerelease
+          fi
