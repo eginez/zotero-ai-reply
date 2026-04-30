@@ -1,0 +1,52 @@
+<vbox id="zotero-ai-reply-prefs"
+	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<groupbox>
+		<label><html:h2>Zotero AI Reply</html:h2></label>
+		<html:p>
+			Configure one global OpenAI-compatible endpoint. This works with LiteLLM,
+			vLLM, and similar proxies.
+		</html:p>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2>Connection</html:h2></label>
+		<html:div style="display:flex; flex-direction:column; gap:8px; max-width:720px;">
+			<html:label for="zotero-ai-reply-endpoint">Endpoint URL</html:label>
+			<html:input id="zotero-ai-reply-endpoint" type="text" placeholder="http://localhost:4000/v1" preference="extensions.zotero-ai-reply.endpointUrl" />
+
+			<html:label for="zotero-ai-reply-model">Model</html:label>
+			<html:input id="zotero-ai-reply-model" type="text" placeholder="gpt-4.1-mini" preference="extensions.zotero-ai-reply.model" />
+
+			<html:label for="zotero-ai-reply-api-key">API Key</html:label>
+			<html:input id="zotero-ai-reply-api-key" type="password" placeholder="Optional bearer token" preference="extensions.zotero-ai-reply.apiKey" />
+
+			<html:label for="zotero-ai-reply-extra-headers">Extra Headers JSON</html:label>
+			<html:textarea id="zotero-ai-reply-extra-headers" rows="6" placeholder='{"X-Provider": "copilot"}' preference="extensions.zotero-ai-reply.extraHeadersJson" />
+		</html:div>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2>Generation</html:h2></label>
+		<html:div style="display:grid; grid-template-columns: 220px 220px; gap:8px 16px; align-items:center; max-width:720px;">
+			<html:label for="zotero-ai-reply-max-output">Max Output Tokens</html:label>
+			<html:input id="zotero-ai-reply-max-output" type="number" min="1" step="1" preference="extensions.zotero-ai-reply.maxOutputTokens" />
+
+			<html:label for="zotero-ai-reply-temperature">Temperature</html:label>
+			<html:input id="zotero-ai-reply-temperature" type="number" min="0" max="2" step="0.1" preference="extensions.zotero-ai-reply.temperature" />
+
+			<html:label for="zotero-ai-reply-timeout">Timeout (ms)</html:label>
+			<html:input id="zotero-ai-reply-timeout" type="number" min="1000" step="1000" preference="extensions.zotero-ai-reply.timeoutMs" />
+
+			<html:label for="zotero-ai-reply-context-tokens">Estimated Context Tokens</html:label>
+			<html:input id="zotero-ai-reply-context-tokens" type="number" min="4000" step="1000" preference="extensions.zotero-ai-reply.estimatedContextTokens" />
+		</html:div>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2>Persistence</html:h2></label>
+		<html:p>
+			Changes in this pane are saved automatically by Zotero.
+		</html:p>
+	</groupbox>
+</vbox>
