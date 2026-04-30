@@ -13,7 +13,7 @@ async function startup({ id, version, rootURI }) {
 	log("Starting v0.1.1 inline-reply desktop-aligned build");
 
 	Zotero.PreferencePanes.register({
-		pluginID: "zotero-ai-reply@eginez.com",
+		pluginID: "zotero-ai-reply@eginez.xyz",
 		src: rootURI + "preferences.xhtml",
 	});
 	preferencePaneRegistered = true;
@@ -34,7 +34,7 @@ function onMainWindowUnload({ window }) {
 function shutdown() {
 	log("Shutting down");
 	if (preferencePaneRegistered) {
-		Zotero.PreferencePanes.unregister("zotero-ai-reply@eginez.com");
+		Zotero.PreferencePanes.unregister("zotero-ai-reply@eginez.xyz");
 		preferencePaneRegistered = false;
 	}
 	if (ZoteroAIReply) {

@@ -6,7 +6,7 @@
 	"homepage_url": "https://github.com/eginez/zotero-ai-reply",
 	"applications": {
 		"zotero": {
-			"id": "zotero-ai-reply@eginez.com",
+			"id": "zotero-ai-reply@eginez.xyz",
 			"update_url": "https://raw.githubusercontent.com/eginez/zotero-ai-reply/main/updates.json",
 			"strict_min_version": "7.0",
 			"strict_max_version": "9.9.*"

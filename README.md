@@ -69,7 +69,7 @@ Use Zotero's extension proxy mechanism.
 3. In the `extensions` directory, create a file named:
 
 ```text
-zotero-ai-reply@eginez.com
+zotero-ai-reply@eginez.xyz
 ```
 
 4. Put the absolute path to this repository root inside that file.
